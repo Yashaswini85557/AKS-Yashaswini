@@ -1,0 +1,36 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+trigger:
+- main
+
+pool:
+  name: yashu-shpool
+
+variables:
+  dockerRegistryServiceConnection: 'ad-sc'
+  containerRegistry: 'offinregistry.azurecr.io'
+  repository: 'image-yashu'
+  dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
+  buildContext: '$(Build.SourcesDirectory)'
+  tag: '$(Build.BuildId)'
+
+stages:
+  - stage: buildstage
+    displayName: Docker build and push stage
+
+    jobs:
+      - job: buildjob
+        displayName: Build and push job
+
+        steps:
+          - checkout: self
+          - task: Docker@2
+            inputs:
+              containerRegistry: 'ad-sc'
+              repository: 'image-yashu'
+              command: 'buildAndPush'
+              Dockerfile: '**/Dockerfile'
+
