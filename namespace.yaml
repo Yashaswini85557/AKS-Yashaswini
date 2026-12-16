@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name:  w-ns-yashu
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: icns-yashu
