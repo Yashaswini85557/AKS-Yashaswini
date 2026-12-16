@@ -33,4 +33,26 @@ stages:
               repository: 'image-yashu'
               command: 'buildAndPush'
               Dockerfile: '**/Dockerfile'
+              
+  - stage: Deploy
+    displayName: Deploy to AKS
+    dependsOn: buildstage
+    jobs:
+    - job: Deploy
+      pool:
+        vmImage: 'ubuntu-latest'
+        steps:
+           - task: Kubernetes@1
+             inputs:
+               connectionType: 'Kubernetes Service Connection'
+               kubernetesServiceEndpoint: 'aks'
+               namespace: 'ns-working-n'
+               command: 'apply'
+               useConfigurationFile: true
+               configuration: '$(buildContext)'
+               secretType: 'dockerRegistry'
+               containerRegistryType: 'Azure Container Registry'
+          
+
+
 
