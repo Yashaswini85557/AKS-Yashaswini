@@ -55,8 +55,9 @@ stages:
                kubernetesServiceEndpoint: 'aks'
                namespace: 'ns-working-n'
                command: 'apply'
+               configurationType: 'configuration'
                useConfigurationFile: true
-               configuration: '$(buildContext)'
+               configuration: '$(Build.SourcesDirectory)/deployment.yaml'
                secretType: 'dockerRegistry'
                containerRegistryType: 'Azure Container Registry'
           
