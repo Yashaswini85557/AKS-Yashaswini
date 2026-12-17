@@ -49,17 +49,17 @@ stages:
           deploy:
             steps:
             - checkout: self
-            - task: Kubernetes@1
+            - task: KubernetesManifest@1
               inputs:
-               connectionType: 'Kubernetes Service Connection'
-               kubernetesServiceEndpoint: 'aks'
-               namespace: 'ns-working-n'
-               command: 'apply'
-               configurationType: 'configuration'
-               useConfigurationFile: true
-               configuration: '$(Build.SourcesDirectory)/deployment.yaml'
-               secretType: 'dockerRegistry'
-               containerRegistryType: 'Azure Container Registry'
+                action: 'deploy'
+                connectionType: 'azureResourceManager'
+                azureSubscriptionConnection: 'Azure subscription 1(0b005ebc-8569-4c12-9d17-4774bb6f7012)'
+                azureResourceGroup: 'OFFLINE-RGP'
+                kubernetesCluster: 'offline-aks'
+                namespace: 'ns-working-n'
+                manifests: |
+                  $(Build.SourcesDirectory)/deployment.yaml  
+                  $(Build.SourcesDirectory)/namespace.yaml
           
 
 
