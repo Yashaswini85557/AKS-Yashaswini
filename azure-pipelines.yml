@@ -50,10 +50,15 @@ stages:
             steps:
             - checkout: self
             - task: KubernetesManifest@1
+              displayName: 'Deploy to AKS'
               inputs:
                 action: 'deploy'
                 connectionType: 'kubernetesServiceConnection'
                 kubernetesServiceConnection: 'yashu-aks'
+                namespace: 'workload-yashu'
+                manifests: |
+                  $(Build.SourcesDirectory)/deployment.yaml
+                  $(Build.SourcesDirectory)/service.yaml
           
 
 
