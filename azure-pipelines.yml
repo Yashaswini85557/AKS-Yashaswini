@@ -55,7 +55,6 @@ stages:
                 action: 'deploy'
                 connectionType: 'kubernetesServiceConnection'
                 kubernetesServiceConnection: 'yashu-aks'
-                namespace: 'workload-yashu'
                 manifests: |
                   $(Build.SourcesDirectory)/deployment.yaml
                   $(Build.SourcesDirectory)/service.yaml
