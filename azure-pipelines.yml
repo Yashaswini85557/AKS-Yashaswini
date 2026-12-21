@@ -10,8 +10,8 @@ pool:
   name: yashu-shpool
 
 variables:
-  dockerRegistryServiceConnection: 'ad-sc'
-  containerRegistry: 'offinregistry.azurecr.io'
+  dockerRegistryServiceConnection: 'yashu-acr'
+  containerRegistry: 'yashuacr.azurecr.io '
   repository: 'image-yashu'
   dockerfilePath: '$(Build.SourcesDirectory)/Dockerfile'
   buildContext: '$(Build.SourcesDirectory)'
@@ -29,7 +29,7 @@ stages:
           - checkout: self
           - task: Docker@2
             inputs:
-              containerRegistry: 'ad-sc'
+              containerRegistry: 'yashu-acr'
               repository: 'image-yashu'
               command: 'buildAndPush'
               Dockerfile: '**/Dockerfile'
@@ -52,14 +52,8 @@ stages:
             - task: KubernetesManifest@1
               inputs:
                 action: 'deploy'
-                connectionType: 'azureResourceManager'
-                azureSubscriptionConnection: 'Azure subscription 1(0b005ebc-8569-4c12-9d17-4774bb6f7012)'
-                azureResourceGroup: 'OFFLINE-RGP'
-                kubernetesCluster: 'offline-aks'
-                namespace: 'ns-working-n'
-                manifests: |
-                  $(Build.SourcesDirectory)/deployment.yaml  
-                  $(Build.SourcesDirectory)/namespace.yaml
+                connectionType: 'kubernetesServiceConnection'
+                kubernetesServiceConnection: 'yashu-aks'
           
 
 
